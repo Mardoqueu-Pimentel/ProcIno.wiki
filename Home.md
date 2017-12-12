@@ -21,7 +21,7 @@
 
 ![](https://user-images.githubusercontent.com/34409383/33802012-952d5ac4-dd43-11e7-96ed-6ee97f6fc643.png)
 
-Ele vai ser o pino do clock. Conecte o fio verde ao clock so seu processador. Apertar o botão manda uma borda de subida para o banco de registradores e sinaliza a execução de uma instrução para o Arduino, que após 2000ms começa a executar a próxima e fica esperando por um novo sinal.
+Ele vai ser o pino do clock. Conecte o fio verde ao clock do seu processador. Apertar o botão manda uma borda de subida para o banco de registradores e sinaliza a execução de uma instrução para o Arduino, que após 2000ms começa a executar a próxima e fica esperando por um novo sinal.
 
 ## Modo de Usar:
 * Escreva seu código em assemly usando a seguinte syntaxe
