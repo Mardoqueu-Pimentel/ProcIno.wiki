@@ -27,9 +27,9 @@ PinA0 será o pino do clock. Conecte o fio verde ao clock do seu processador. Ap
 
 ### Escreva seu código em assemly usando a seguinte syntaxe
 
-1. ldi X K
-2. comando X Y Z
-3. not X Y
+* ldi X K
+* comando X Y Z
+* not X Y
 
 X, Y e Z podem ser R0, R1, R2 ou R3.
 
