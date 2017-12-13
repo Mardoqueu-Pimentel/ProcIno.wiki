@@ -2,7 +2,7 @@
 
 ## Comatível com Linux.
 
-### A pinagem do seu Arduino deve serguir o seguinte esquema:
+### Pinagem Arduino:
 * Pin13 ULA M
 * Pin12 ULA Cn
 * Pin11 ULA S3
@@ -17,24 +17,35 @@
 * Pin2  ReadRegB1
 * PinA5 ReadRegB0
 
-### PinA0 deverá seguir o seguinte esquema fritzing:
+### PinA0:
 
 ![](https://user-images.githubusercontent.com/34409383/33802012-952d5ac4-dd43-11e7-96ed-6ee97f6fc643.png)
 
-Ele vai ser o pino do clock. Conecte o fio verde ao clock do seu processador. Apertar o botão manda uma borda de subida para o banco de registradores e sinaliza a execução de uma instrução para o Arduino, que após 2000ms começa a executar a próxima e fica esperando por um novo sinal.
+PinA0 será o pino do clock. Conecte o fio verde ao clock do seu processador. Apertar o botão manda uma borda de subida para o banco de registradores e sinaliza a execução de uma instrução para o Arduino, que após 1500ms começa a executar a próxima e fica esperando por um novo sinal.
 
 ## Modo de Usar:
 
 ### Escreva seu código em assemly usando a seguinte syntaxe
 
-1. comando x y z (onde x, y e z podem ser R0, R1, R2 ou R3 e comando pode ser add, sub, and, or, xor)
-2. not x y       (onde x, y podem ser R0, R1, R2 ou R3)
-3. ldi x k       (onde x pode ser R0, R1, R2 ou R3 e k E N, k <= 15 || k E Z, k >= -8 e k <= 7)
+1. ldi X K
+2. comando X Y Z
+3. not X Y
 
-Obs1: Um comando por linha.
-Obs2: x é o registrador de destino, y é o registrador que vai para a entrada A da ULA e z é o registrador que vai para a         entrada B da ULA.**
+X, Y e Z podem ser R0, R1, R2 ou R3.
 
-# O restante deve ser feito como está na especificação do trabalho.
+Comando pode ser add, sub, and, or ou xor. É possível adicionar mais facilmente no código fonte usando a tabela verdade da ULA.
+
+Caso esteja trabalhando com binário sem sinal:
+
+* K pode ser um natural menor ou igual a 15. 
+
+Caso esteja trabalhando com complemento de dois:
+
+* K pode ser um inteiro maior ou igual a -8 e menor ou igual a 7.
+
+OBS:
+1. Um comando por linha.
+2. X, Y e Z correspodem aos endereços. Sendo X o endereço do registrador de destino, Y do registrador que vai para a entrada A da ULA e Z o do registrador que vai para a entrada B da ULA.
 
 ### Compile o source.cpp usando:
 g++ source.cpp -o ProcIno.out
@@ -42,4 +53,4 @@ g++ source.cpp -o ProcIno.out
 ### E execute-o usando:
 ./ProcIno.out "ArquivoAssembly"    (sem aspas)
 
-Ele vai gerar um arquivo chamado codigo.ino dentro de uma pasta chamada codigo criada no diretório do programa.
+Ele vai gerar um arquivo chamado codigo.ino dentro de uma pasta chamada codigo criada no diretório do programa. Um exemplo de código assembly seguindo a syntaxe foi adicionado na aba <>Code.
